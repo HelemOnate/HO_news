@@ -1,0 +1,129 @@
+# ========================================
+# HO NEWS API - GUÍA RÁPIDA
+# ========================================
+# Ejemplos básicos para Authors y News con rutas exactas
+# 
+# SERVIDOR: http://localhost:3000
+# API BASE: http://localhost:3000/api/v1
+#
+# CONFIGURACIÓN PARA OCULTAR HEADERS:
+# En VS Code ve a: File > Preferences > Settings
+# Busca: "rest-client.showHeaders" y ponlo en false
+# O usa Ctrl+Shift+P y busca "REST Client: Toggle Show Headers"
+
+# @name config
+# @note Para ocultar headers, presiona Ctrl+Shift+P y busca "REST Client: Toggle Show Headers"
+
+# ========================================
+# 🔍 VERIFICACIÓN DEL SERVIDOR
+# ========================================
+
+### Health Check
+# @name healthCheck
+GET http://localhost:3000/health
+
+# ========================================
+# 👤 MODELO: AUTHORS (Autores)
+# ========================================
+
+### 1. Obtener todos los autores
+GET http://localhost:3000/api/v1/authors
+
+### 2. Obtener autor por ID
+GET http://localhost:3000/api/v1/authors/1
+
+### 3. Crear nuevo autor
+POST http://localhost:3000/api/v1/authors
+Content-Type: application/json
+
+{
+  "name": "Gabriel García Márquez"
+}
+
+### 4. Actualizar autor
+PUT http://localhost:3000/api/v1/authors/1
+Content-Type: application/json
+
+{
+  "name": "Gabriel García Márquez - Nobel Literatura"
+}
+
+### 5. Eliminar autor
+DELETE http://localhost:3000/api/v1/authors/1
+
+### 6. Obtener autores con paginación
+GET http://localhost:3000/api/v1/authors?page=1&limit=5
+
+# ========================================
+# 📰 MODELO: NEWS (Noticias)
+# ========================================
+
+### 7. Obtener todas las noticias
+GET http://localhost:3000/api/v1/news
+
+### 8. Obtener noticia por ID
+GET http://localhost:3000/api/v1/news/1
+
+### 9. Crear nueva noticia
+POST http://localhost:3000/api/v1/news
+Content-Type: application/json
+
+{
+  "author_id": 1,
+  "abstract": "Colombia gana premio literario internacional",
+  "content_news": "En una ceremonia realizada en Bogotá, se anunció que Colombia ha sido reconocida con un prestigioso premio literario internacional. Este reconocimiento destaca la rica tradición narrativa del país y el impacto de sus escritores en la literatura mundial."
+}
+
+### 10. Actualizar noticia
+PUT http://localhost:3000/api/v1/news/1
+Content-Type: application/json
+
+{
+  "author_id": 1,
+  "abstract": "Colombia gana premio literario internacional - ACTUALIZADO",
+  "content_news": "ACTUALIZACIÓN: En una ceremonia realizada en Bogotá, se anunció que Colombia ha sido reconocida con un prestigioso premio literario internacional. La ceremonia se transmitirá en vivo por televisión nacional."
+}
+
+### 11. Eliminar noticia
+DELETE http://localhost:3000/api/v1/news/1
+
+### 12. Obtener noticias con paginación
+GET http://localhost:3000/api/v1/news?page=1&limit=3
+
+### 13. Buscar noticias por término
+GET http://localhost:3000/api/v1/news/search?term=colombia
+
+### 14. Obtener noticias de un autor específico
+GET http://localhost:3000/api/v1/news/author/1
+
+### 15. Buscar noticias con paginación
+GET http://localhost:3000/api/v1/news/search?term=premio&page=1&limit=2
+
+### 16. Obtener noticias de autor con paginación
+GET http://localhost:3000/api/v1/news/author/1?page=1&limit=2
+
+# ========================================
+# 📋 RESUMEN DE RUTAS
+# ========================================
+#
+# AUTHORS:
+# GET    /api/v1/authors           - Lista todos los autores
+# GET    /api/v1/authors/:id       - Obtiene autor por ID
+# POST   /api/v1/authors           - Crea nuevo autor
+# PUT    /api/v1/authors/:id       - Actualiza autor
+# DELETE /api/v1/authors/:id       - Elimina autor
+#
+# NEWS:
+# GET    /api/v1/news              - Lista todas las noticias
+# GET    /api/v1/news/:id          - Obtiene noticia por ID
+# POST   /api/v1/news              - Crea nueva noticia
+# PUT    /api/v1/news/:id          - Actualiza noticia
+# DELETE /api/v1/news/:id          - Elimina noticia
+# GET    /api/v1/news/search       - Busca noticias por término
+# GET    /api/v1/news/author/:id   - Noticias de un autor
+#
+# PARÁMETROS DE CONSULTA:
+# ?page=1&limit=10                 - Paginación
+# ?term=palabra                    - Búsqueda
+#
+# ========================================

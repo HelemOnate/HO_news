@@ -16,8 +16,13 @@ export class NewsController {
         const offset = (page - 1) * limit;
 
         const { count, rows } = await HO_News.findAndCountAll({
-          include: [{ model: HO_Author, as: 'author', attributes: ['id', 'name'] }],
+          include: [{ 
+            model: HO_Author, 
+            as: 'author', 
+            attributes: ['id', 'name']  // Solo ID y nombre del autor
+          }],
           order: [['createdAt', 'DESC']],
+          attributes: ['id', 'abstract', 'content_news', 'author_id', 'createdAt'],  // Campos esenciales
           limit,
           offset,
         });
@@ -37,8 +42,13 @@ export class NewsController {
       }
 
       const news = await HO_News.findAll({
-        include: [{ model: HO_Author, as: 'author', attributes: ['id', 'name'] }],
+        include: [{ 
+          model: HO_Author, 
+          as: 'author', 
+          attributes: ['id', 'name']  // Solo ID y nombre del autor
+        }],
         order: [['createdAt', 'DESC']],
+        attributes: ['id', 'abstract', 'content_news', 'author_id', 'createdAt'],  // Campos esenciales
       });
 
       const response: ApiResponse = {
@@ -61,7 +71,12 @@ export class NewsController {
     try {
       const newsId = parseInt(req.params.id, 10);
       const news = await HO_News.findByPk(newsId, {
-        include: [{ model: HO_Author, as: 'author', attributes: ['id', 'name'] }],
+        include: [{ 
+          model: HO_Author, 
+          as: 'author', 
+          attributes: ['id', 'name']  // Solo ID y nombre del autor
+        }],
+        attributes: ['id', 'abstract', 'content_news', 'author_id', 'createdAt']  // Campos esenciales
       });
 
       if (!news) {
@@ -237,8 +252,13 @@ export class NewsController {
 
       const { count, rows } = await HO_News.findAndCountAll({
         where: { author_id: authorId },
-        include: [{ model: HO_Author, as: 'author', attributes: ['id', 'name'] }],
+        include: [{ 
+          model: HO_Author, 
+          as: 'author', 
+          attributes: ['id', 'name']  // Solo ID y nombre del autor
+        }],
         order: [['createdAt', 'DESC']],
+        attributes: ['id', 'abstract', 'content_news', 'author_id', 'createdAt'],  // Campos esenciales
         limit,
         offset,
       });
@@ -281,8 +301,13 @@ export class NewsController {
               ],
             }
           : undefined,
-        include: [{ model: HO_Author, as: 'author', attributes: ['id', 'name'] }],
+        include: [{ 
+          model: HO_Author, 
+          as: 'author', 
+          attributes: ['id', 'name']  // Solo ID y nombre del autor
+        }],
         order: [['createdAt', 'DESC']],
+        attributes: ['id', 'abstract', 'content_news', 'author_id', 'createdAt'],  // Campos esenciales
         limit,
         offset,
       });

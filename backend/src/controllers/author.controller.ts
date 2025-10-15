@@ -13,8 +13,13 @@ export class AuthorController {
         const offset = (page - 1) * limit;
 
         const { count, rows } = await HO_Author.findAndCountAll({
-          include: [{ model: HO_News, as: 'news' }],
+          include: [{ 
+            model: HO_News, 
+            as: 'news',
+            attributes: ['id', 'abstract', 'createdAt']  // Solo campos esenciales
+          }],
           order: [['createdAt', 'DESC']],
+          attributes: ['id', 'name', 'createdAt'],  // Solo campos esenciales del autor
           limit,
           offset,
         });
@@ -34,8 +39,13 @@ export class AuthorController {
       }
 
       const authors = await HO_Author.findAll({
-        include: [{ model: HO_News, as: 'news' }],
+        include: [{ 
+          model: HO_News, 
+          as: 'news',
+          attributes: ['id', 'abstract', 'createdAt']  // Solo campos esenciales
+        }],
         order: [['createdAt', 'DESC']],
+        attributes: ['id', 'name', 'createdAt']  // Solo campos esenciales del autor
       });
 
       const response: ApiResponse = {
@@ -60,7 +70,12 @@ export class AuthorController {
     try {
       const authorId = parseInt(req.params.id, 10);
       const author = await HO_Author.findByPk(authorId, {
-        include: [{ model: HO_News, as: 'news' }],
+        include: [{ 
+          model: HO_News, 
+          as: 'news',
+          attributes: ['id', 'abstract', 'createdAt']  // Solo campos esenciales
+        }],
+        attributes: ['id', 'name', 'createdAt']  // Solo campos esenciales del autor
       });
 
       if (!author) {
